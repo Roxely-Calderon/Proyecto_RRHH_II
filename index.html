@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto TechNova Solutions S.A.</title>
+    <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a2980 0%, #26d0ce 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .presentation-container {
+            width: 100%;
+            max-width: 1200px;
+            height: 90vh;
+            background: #fdfdfd;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .slides-wrapper {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            background: #fdfdfd;
+        }
+
+        .slide {
+            display: none;
+            padding: 40px 60px;
+            height: 100%;
+            width: 100%;
+            overflow-y: auto;
+            animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide.active { display: block; }
+
+        /* Estilos de Scrollbar */
+        .slide::-webkit-scrollbar { width: 8px; }
+        .slide::-webkit-scrollbar-track { background: #f1f1f1; }
+        .slide::-webkit-scrollbar-thumb { background: #888; border-radius: 4px; }
+        .slide::-webkit-scrollbar-thumb:hover { background: #555; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Encabezados */
+        .slide-header {
+            margin-bottom: 25px;
+            border-bottom: 3px solid #26d0ce;
+            padding-bottom: 10px;
+        }
+
+        h1 { color: #1a2980; font-size: 2.2em; margin-bottom: 10px; }
+        h2 { color: #1a2980; font-size: 1.8em; margin-bottom: 20px; }
+        h3 { color: #26d0ce; font-size: 1.3em; margin: 20px 0 10px 0; font-weight: 700; }
+        h4 { color: #444; font-size: 1.1em; margin-bottom: 8px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
+
+        p, li { color: #444; line-height: 1.6; font-size: 1em; margin-bottom: 10px; }
+
+        /* Listas */
+        ul { list-style: none; }
+        ul li { padding-left: 20px; position: relative; }
+        ul li:before {
+            content: "•"; color: #26d0ce; font-weight: bold; font-size: 1.5em;
+            position: absolute; left: 0; top: -5px;
+        }
+
+        /* Grids y Layouts */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        
+        .box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border-left: 4px solid #1a2980;
+            transition: transform 0.2s;
+        }
+        .box:hover { transform: translateY(-3px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+
+        /* Estilos FODA */
+        .foda-container { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .foda-box { padding: 20px; border-radius: 10px; color: #fff; }
+        .foda-box h4 { color: white; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 5px; }
+        .foda-box ul li { color: white; }
+        .foda-box ul li:before { color: rgba(255,255,255,0.7); }
+        
+        .bg-fortalezas { background: #48bb78; }
+        .bg-oportunidades { background: #4299e1; }
+        .bg-debilidades { background: #ecc94b; color: #333 !important; }
+        .bg-debilidades h4, .bg-debilidades li { color: #333 !important; }
+        .bg-amenazas { background: #f56565; }
+
+        /* Tarjeta Portada */
+        .presentation-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-top: 8px solid #1a2980;
+            text-align: left;
+            margin: 20px auto;
+            max-width: 800px;
+        }
+
+        .info-row { margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .info-label { display: block; color: #26d0ce; font-weight: bold; text-transform: uppercase; font-size: 0.85em; letter-spacing: 1.5px; }
+        .info-value { display: block; color: #2d3748; font-size: 1.3em; font-weight: 500; margin-top: 5px; }
+
+        /* Navegación */
+        .navigation {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 40px; background: #f8f9fa; border-top: 1px solid #e2e8f0;
+        }
+
+        .nav-btn {
+            background: #1a2980; color: white; border: none; padding: 10px 30px;
+            border-radius: 30px; cursor: pointer; font-weight: 600; transition: all 0.2s;
+        }
+        .nav-btn:hover { background: #26d0ce; transform: scale(1.05); }
+        .nav-btn:disabled { background: #cbd5e0; cursor: not-allowed; transform: none; }
+
+        /* Botón Flotante PPTX */
+        .actions-container {
+            position: fixed; top: 20px; right: 20px; z-index: 100;
+        }
+        .action-btn {
+            background: white; color: #1a2980; border: none; padding: 12px 25px;
+            border-radius: 25px; cursor: pointer; font-weight: bold; font-size: 1.1em;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2); transition: all 0.3s;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .action-btn:hover { background: #1a2980; color: white; transform: translateY(-2px); }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #eee; }
+
+        @media (max-width: 768px) {
+            .grid-2, .grid-3, .foda-container { grid-template-columns: 1fr; }
+            .presentation-container { height: 100vh; border-radius: 0; }
+            .slide { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="actions-container">
+        <button class="action-btn" onclick="downloadPPTX()">
+            📊 Descargar PowerPoint
+        </button>
+    </div>
+
+    <div class="presentation-container" id="presentationContent">
+        <div class="slides-wrapper">
+            
+            <div class="slide active">
+                <div style="text-align: center; margin-top: 20px;">
+                    <p style="text-transform: uppercase; letter-spacing: 3px; color: #666;">Proyecto de Asignatura</p>
+                    <h1 style="font-size: 3.5em; background: -webkit-linear-gradient(#1a2980, #26d0ce); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">TechNova Solutions S.A.</h1>
+                    
+                    <div class="presentation-card">
+                        <div class="info-row">
+                            <span class="info-label">Presentado de:</span>
+                            <span class="info-value">Nataly Roxely Calderón López</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Asignatura:</span>
+                            <span class="info-value">Administración de Recursos Humanos I</span>
+                        </div>
+                        <div class="info-row" style="border: none;">
+                            <span class="info-label">Catedrático:</span>
+                            <span class="info-value">Lic. Jacobo Isaac Weizenblut Valenzuela</span>
+                        </div>
+                    </div>
+                    <p style="margin-top: 30px; font-weight: bold; color: #1a2980;">San Marcos, Ocotepeque, Honduras</p>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-header"><h1>Introducción</h1></div>
+                <div class="grid-2">
+                    <div class="box">
+                        <h3>¿Qué es el proyecto?</h3>
+                        <p>Desarrollo y análisis integral de <strong>TechNova Solutions S.A.</strong>, una empresa dedicada a crear soluciones tecnológicas personalizadas para MIPYMES.</p>
+                    </div>
+                    <div class="box">
+                        <h3>Enfoque Principal</h3>
+                        <p>Entender la importancia de una buena <strong>gestión del talento humano</strong> en tecnología, donde la capacitación, el trabajo en equipo y la innovación son fundamentales.</p>
+                    </div>
+                </div>
+                <div class="box" style="margin-top: 20px;">
+                    <h3>Alcance</h3>
+                    <p>Presentaremos aspectos generales, análisis FODA, estructura organizacional, perfiles de puesto detallados y una propuesta completa de políticas de Recursos Humanos.</p>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-header"><h1>Objetivos del Proyecto</h1></div>
+                <div class="box" style="background: #eef2ff; border-left-color: #26d0ce;">
+                    <h3>🎯 Objetivo General</h3>
+                    <p>Diseñar una propuesta de organización y políticas de Recursos Humanos que mejoren la gestión del talento en TechNova Solutions S.A., incrementando la productividad y el desarrollo profesional.</p>
+                </div>
+                
+                <h3 style="margin-top: 20px;">Objetivos Específicos</h3>
+                <div class="grid-2">
+                    <div class="box">
+                        <ul>
+                            <li>Analizar características generales y el ambiente operativo.</li>
+                            <li>Identificar factores internos y externos (FODA).</li>
+                            <li>Definir misión, visión y valores corporativos.</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <ul>
+                            <li>Crear estrategias organizacionales.</li>
+                            <li>Proponer lineamientos y políticas que fortalezcan el área de Recursos Humanos.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-header"><h1>Perfil de la Empresa</h1></div>
+                <div class="grid-2">
+                    <div class="box">
+                        <h3>Historia</h3>
+                        <p>Fundada en <strong>2022</strong> por seis jóvenes ingenieros en Ocotepeque. Inició con servicios básicos y evolucionó a soluciones complejas en la nube y apps empresariales.</p>
+                    </div>
+                    <div class="box">
+                        <h3>Ubicación</h3>
+                        <p><strong>Oficina Principal:</strong> Plaza Florencia, San Marcos, Ocotepeque.</p>
+                        <p><strong>Expansión:</strong> Planes de apertura en Santa Rosa de Copán (2-3 años).</p>
+                    </div>
+                </div>
+                <div class="box" style="margin-top: 20px;">
+                    <h3>Identidad Legal</h3>
+                    <p><strong>Razón Social:</strong> TechNova Solutions S.A. de C.V.</p>
+                    <p><strong>Tamaño:</strong> Pequeña empresa (~30 empleados).</p>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-header"><h1>Lo que hacemos</h1></div>
+                <div class="grid-3">
+                    <div class="box"><h4>Software a Medida</h4><p>Sistemas administrativos, contables y de inventario.</p></div>
+                    <div class="box"><h4>Apps Móviles</h4><p>Desarrollo nativo para Android y iOS.</p></div>
+                    <div class="box"><h4>Web</h4><p>E-commerce, portales educativos y corporativos.</p></div>
+                    <div class="box"><h4>Consultoría</h4><p>Transformación digital y ciberseguridad.</p></div>
+                    <div class="box"><h4>Soporte</h4><p>Mantenimiento y optimización de redes.</p></div>
+                    <div class="box"><h4>Capacitación</h4><p>Formación en herramientas digitales.</p></div>
+                </div>
+                <h3 style="margin-top: 20px;">Mercado Meta</h3>
+                <div class="box" style="text-align: center; font-weight: bold; color: #1a2980;">
+                    PYMES • Instituciones Educativas • Comercios Locales • Gobierno
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-header"><h1>Misión, Visión y Valores</h1></div>
+                <div class="grid-2">
+                    <div class="box" style="background: linear-gradient(to right, #1a2980, #26d0ce); color: white;">
+                        <h3 style="color: white;">Misión</h3>
+                        <p style="color: white;">Proporcionar soluciones tecnológicas innovadoras que ayuden a las empresas hondureñas a crecer digitalmente, mejorando su eficiencia.</p>
+                    </div>
+                    <div class="box" style="border-left: 4px solid #26d0ce;">
+                        <h3>Visión</h3>
+                        <p>Ser líder en innovación tecnológica en Centroamérica, reconocida por la calidad y compromiso con el desarrollo sostenible.</p>
+                    </div>
+                </div>
+                <div class="box" style="margin-top: 20px;">
+                    <h3>Valores</h3>
+                    <ul style="column-count: 2;">
+                        <li><strong>Innovación:</strong> Crear soluciones nuevas.</li>
+                        <li><strong>Responsabilidad:</strong> Ética y transparencia.</li>
+                        <li><strong>Trabajo en Equipo:</strong> Colaboración clave.</li>
+                        <li><strong>Excelencia:</strong> Calidad superior.</li>
+                        <li><strong>Compromiso Social:</strong> Desarrollo comunitario.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-header"><h1>Análisis del Entorno</h1></div>
+                <div class="grid-2">
+                    <div class="box">
+                        <h4>Social</h4>
+                        <p>Aceleración digital post-COVID. Nuevas generaciones adoptan tecnología, aunque persiste resistencia en sectores tradicionales.</p>
+                    </div>
+                    <div class="box">
+                        <h4>Gubernamental</h4>
+                        <p>Iniciativas como "Honduras Digital". Retos en burocracia, pero oportunidades en licitaciones.</p>
+                    </div>
+                    <div class="box">
+                        <h4>Económico</h4>
+                        <p>Entorno desafiante, pero el sector tech crece por la necesidad de reducir costos mediante automatización.</p>
+                    </div>
+                    <div class="box">
+                        <h4>Tecnológico</h4>
+                        <p>Avance rápido (IA, Nube). Reto constante de capacitación, pero oportunidad para diferenciarse.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-header"><h1>Análisis Competitivo</h1></div>
+                <div class="grid-2">
+                    <div class="box">
+                        <h3>Competencia</h3>
+                        <ul>
+                            <li><strong>Directa:</strong> Empresas locales en Ocotepeque y freelancers.</li>
+                            <li><strong>Indirecta:</strong> Plataformas internacionales (Fiverr, Upwork) y soluciones SaaS prefabricadas.</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h3>Ventaja Competitiva</h3>
+                        <ul>
+                            <li>Conocimiento profundo del mercado local.</li>
+                            <li>Atención personalizada y en español.</li>
+                            <li>Precios competitivos.</li>
+                            <li>Respuesta rápida por cercanía geográfica.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-header"><h1>Matriz FODA</h1></div>
+                <div class="foda-container">
+                    <div class="foda-box bg-fortalezas">
+                        <h4>💪 Fortalezas</h4>
+                        <ul>
+                            <li>Personal joven y calificado.</li>
+                            <li>Cultura de innovación.</li>
+                            <li>Capacidad de adaptación.</li>
+                        </ul>
+                    </div>
+                    <div class="foda-box bg-oportunidades">
+                        <h4>🌟 Oportunidades</h4>
+                        <ul>
+                            <li>Creciente demanda digital.</li>
+                            <li>Expansión a Centroamérica.</li>
+                            <li>Apoyo gubernamental.</li>
+                        </ul>
+                    </div>
+                    <div class="foda-box bg-debilidades">
+                        <h4>⚠️ Debilidades</h4>
+                        <ul>
+                            <li>Capital financiero limitado.</li>
+                            <li>Bajo posicionamiento nacional.</li>
+                            <li>Poco marketing.</li>
+                        </ul>
+                    </div>
+                    <div class="foda-box bg-amenazas">
+                        <h4>⚡ Amenazas</h4>
+                        <ul>
+                            <li>Competencia internacional.</li>
+                            <li>Ciberataques.</li>
+                            <li>Inestabilidad económica.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-header"><h1>Estrategias Estratégicas</h1></div>
+                <div class="grid-2">
+                    <div class="box">
+                        <h4>Estrategias FO (Ofensivas)</h4>
+                        <p>Usar el talento calificado para desarrollar soluciones innovadoras y expandirse a mercados regionales aprovechando la demanda.</p>
+                    </div>
+                    <div class="box">
+                        <h4>Estrategias FA (Defensivas)</h4>
+                        <p>Especialización en nichos para diferenciarse de grandes competidores y reforzar ciberseguridad ante amenazas.</p>
+                    </div>
+                    <div class="box">
+                        <h4>Estrategias DO (Reorientación)</h4>
+                        <p>Buscar alianzas estratégicas para capitalizar expansión e invertir en marketing digital para mejorar posicionamiento.</p>
+                    </div>
+                    <div class="box">
+                        <h4>Estrategias DA (Supervivencia)</h4>
+                        <p>Contratos a largo plazo para asegurar flujo de caja y planes de contingencia financiera.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-header"><h1>Flujo de Operaciones</h1></div>
+                <div class="box">
+                    <h3 style="text-align: center;">Ciclo de Vida del Proyecto (9 Etapas)</h3>
+                    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 15px;">
+                        <span style="padding: 10px; background: #e2e8f0; border-radius: 5px;">1. Contacto</span> ➝
+                        <span style="padding: 10px; background: #e2e8f0; border-radius: 5px;">2. Análisis</span> ➝
+                        <span style="padding: 10px; background: #e2e8f0; border-radius: 5px;">3. Propuesta</span> ➝
+                        <span style="padding: 10px; background: #e2e8f0; border-radius: 5px;">4. Contrato</span> ➝
+                        <span style="padding: 10px; background: #26d0ce; color: white; border-radius: 5px; font-weight: bold;">5. Desarrollo Ágil</span> ➝
+                        <span style="padding: 10px; background: #e2e8f0; border-radius: 5px;">6. QA (Pruebas)</span> ➝
+                        <span style="padding: 10px; background: #e2e8f0; border-radius: 5px;">7. Capacitación</span> ➝
+                        <span style="padding: 10px; background: #e2e8f0; border-radius: 5px;">8. Entrega</span> ➝
+                        <span style="padding: 10px; background: #1a2980; color: white; border-radius: 5px;">9. Soporte</span>
+                    </div>
+                </div>
+                <div class="box" style="margin-top: 20px;">
+                    <h4>Detalle de Desarrollo</h4>
+                    <p>Utilizamos metodología ágil con sprints semanales, permitiendo al cliente ver avances constantes y ajustar requerimientos.</p>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-header"><h1>Estructura Organizacional</h1></div>
+                <div class="box">
+                    <h3>Distribución de Personal (Total: 30 empleados)</h3>
+                    <table style="width:100%; border-collapse: collapse; margin-top:10px;">
+                        <tr style="background:#1a2980; color:white;"><th style="padding:10px;">Departamento</th><th style="padding:10px;">Personal</th><th style="padding:10px;">Roles Clave</th></tr>
+                        <tr><td>Gerencia General</td><td>1</td><td>Gerente General</td></tr>
+                        <tr><td>Desarrollo de Software</td><td>11</td><td>Jefe, Programadores, Diseñadores UX/UI</td></tr>
+                        <tr><td>Soporte Técnico</td><td>5</td><td>Jefe, Técnicos de Campo</td></tr>
+                        <tr><td>Ventas y Marketing</td><td>7</td><td>Jefes, Ejecutivos, Community Manager</td></tr>
+                        <tr><td>Admin, RRHH y Finanzas</td><td>6</td><td>Gerentes, Jefes, Asistentes</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-header"><h1>Perfiles: Nivel Gerencial</h1></div>
+                <div class="grid-2">
+                    <div class="box">
+                        <h4>Gerente General</h4>
+                        <ul>
+                            <li><strong>Función:</strong> Estrategia y representación legal.</li>
+                            <li><strong>Requisitos:</strong> Maestría + 5 años exp.</li>
+                            <li><strong>Competencias:</strong> Liderazgo, Visión de negocio.</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h4>Gerente de Operaciones Técnicas</h4>
+                        <ul>
+                            <li><strong>Función:</strong> Supervisión técnica y calidad.</li>
+                            <li><strong>Requisitos:</strong> Ing. Sistemas + 4 años exp.</li>
+                            <li><strong>Competencias:</strong> Gestión de proyectos, Resolución de problemas.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-header"><h1>Perfiles: Nivel Operativo</h1></div>
+                <div class="grid-2">
+                    <div class="box">
+                        <h4>Jefe de Desarrollo</h4>
+                        <ul>
+                            <li><strong>Función:</strong> Liderar equipo técnico y arquitectura.</li>
+                            <li><strong>Requisitos:</strong> 3 años exp + Liderazgo.</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h4>Desarrollador Full Stack</h4>
+                        <ul>
+                            <li><strong>Función:</strong> Codificación y pruebas.</li>
+                            <li><strong>Requisitos:</strong> 2 lenguajes + Git + 1 año exp.</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h4>Jefe de RRHH</h4>
+                        <ul>
+                            <li><strong>Función:</strong> Gestión integral del talento.</li>
+                            <li><strong>Requisitos:</strong> Lic. RRHH + Conocimiento laboral.</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h4>Gerente de Ventas</h4>
+                        <ul>
+                            <li><strong>Función:</strong> Estrategias comerciales.</li>
+                            <li><strong>Requisitos:</strong> Lic. Mercadeo + Negociación.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-header"><h1>Política de Reclutamiento</h1></div>
+                <div class="grid-2">
+                    <div class="box">
+                        <h3>Fuentes y Prioridad</h3>
+                        <ul>
+                            <li><strong>Prioridad Interna:</strong> Las vacantes se publican internamente por 5 días antes de buscar fuera.</li>
+                            <li><strong>Programa de Referidos:</strong> Bono de L. 3,000 por referir talento contratado.</li>
+                            <li><strong>Externo:</strong> LinkedIn, Bolsas universitarias, Redes sociales.</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h3>Equidad e Inclusión</h3>
+                        <ul>
+                            <li>Garantía de igualdad de oportunidades.</li>
+                            <li>Entrevistas por panel (min. 2 personas) para evitar sesgos.</li>
+                            <li>No discriminación por género, edad u origen.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-header"><h1>Selección y Contratación</h1></div>
+                <div class="box">
+                    <h3>Proceso de Selección</h3>
+                    <p>Filtro CV ➝ Entrevista RRHH ➝ <strong>Prueba Técnica Práctica</strong> ➝ Entrevista Jefe ➝ Oferta.</p>
+                </div>
+                <div class="grid-2" style="margin-top: 20px;">
+                    <div class="box">
+                        <h4>Contratación</h4>
+                        <ul>
+                            <li>Período de prueba: 60 días (según Código de Trabajo).</li>
+                            <li>Contrato escrito desde el día 1.</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h4>Inducción (Onboarding)</h4>
+                        <ul>
+                            <li>Programa de 3 días.</li>
+                            <li>Asignación de "Buddy" (mentor) por un mes.</li>
+                            <li>Objetivos claros a 30, 60 y 90 días.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-header"><h1>Régimen Disciplinario</h1></div>
+                <div class="box">
+                    <h3>Enfoque: Corrección Constructiva</h3>
+                    <p>Se privilegia el diálogo y la mejora antes que el castigo. Documentación de retroalimentación obligatoria.</p>
+                </div>
+                <div class="grid-3" style="margin-top: 20px;">
+                    <div class="box" style="border-left-color: #ecc94b;">
+                        <h4>Faltas Leves</h4>
+                        <p>Retardos, uso inadecuado de equipo.<br><strong>Sanción:</strong> Amonestación.</p>
+                    </div>
+                    <div class="box" style="border-left-color: #ed8936;">
+                        <h4>Faltas Graves</h4>
+                        <p>Ausencias, negligencia.<br><strong>Sanción:</strong> Suspensión 1-3 días.</p>
+                    </div>
+                    <div class="box" style="border-left-color: #f56565;">
+                        <h4>Muy Graves</h4>
+                        <p>Robo, acoso, filtrar datos.<br><strong>Sanción:</strong> Despido justificado.</p>
+                    </div>
+                </div>
+                <div class="box" style="margin-top: 20px; padding: 10px;">
+                    <small>Nota: Existe derecho a apelación ante Gerencia General en un plazo de 3 días hábiles.</small>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-header"><h1>Evaluación del Desempeño</h1></div>
+                <div class="grid-2">
+                    <div class="box">
+                        <h3>Metodología 360°</h3>
+                        <p>Se realiza semestralmente (Junio y Diciembre). Incluye autoevaluación, jefe, pares y colaboradores.</p>
+                    </div>
+                    <div class="box">
+                        <h3>Criterios de Evaluación</h3>
+                        <ul>
+                            <li><strong>30%:</strong> Cumplimiento Objetivos SMART.</li>
+                            <li><strong>25%:</strong> Competencias Técnicas.</li>
+                            <li><strong>25%:</strong> Competencias Blandas.</li>
+                            <li><strong>20%:</strong> Valores Organizacionales.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="box" style="margin-top: 20px;">
+                    <h3>Consecuencias</h3>
+                    <p>Los resultados impactan aumentos salariales, bonos y promociones. Calificaciones bajas (<60%) activan un plan de mejora supervisado.</p>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-header"><h1>Compensación y Beneficios</h1></div>
+                <div class="grid-2">
+                    <div class="box">
+                        <h3>Estructura Salarial</h3>
+                        <ul>
+                            <li>5 bandas salariales competitivas.</li>
+                            <li>Revisiones anuales en enero.</li>
+                            <li>Aumentos del 5% al 15% basados en desempeño.</li>
+                            <li>Equidad salarial y transparencia garantizada.</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h3>Beneficios Adicionales</h3>
+                        <ul>
+                            <li>Bono de productividad trimestral.</li>
+                            <li>Día libre de cumpleaños.</li>
+                            <li>3 días extra de vacaciones cada 3 años.</li>
+                            <li>Seguro médico privado (puestos gerenciales/antigüedad).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-header"><h1>Desarrollo y Capacitación</h1></div>
+                <div class="box">
+                    <h3>Inversión Estratégica</h3>
+                    <p>Se destina el <strong>3% de la nómina anual</strong> para formación, vital en una empresa tecnológica.</p>
+                </div>
+                <div class="grid-2" style="margin-top: 20px;">
+                    <div class="box">
+                        <h4>Técnica Continua</h4>
+                        <ul>
+                            <li>Acceso a plataformas (Udemy, Platzi).</li>
+                            <li>Presupuesto de L. 5,000 para certificaciones.</li>
+                            <li>4 horas mensuales de "Study Time".</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h4>Compromiso</h4>
+                        <ul>
+                            <li>Financiamiento del 70% en certificaciones.</li>
+                            <li>Acuerdo de permanencia (1 año) para cursos costosos (> L. 10,000).</li>
+                            <li>Mentoría interna.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-header"><h1>Bienestar y Cultura</h1></div>
+                <div class="grid-3">
+                    <div class="box">
+                        <h4>Balance Vida-Trabajo</h4>
+                        <ul>
+                            <li>Horario flexible (entrada 7-9 AM).</li>
+                            <li>Trabajo remoto (2 días/semana).</li>
+                            <li>Viernes cortos en verano.</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h4>Salud</h4>
+                        <ul>
+                            <li>Pausas activas diarias.</li>
+                            <li>Apoyo psicológico (6 sesiones/año).</li>
+                            <li>Subsidio gimnasio (50%).</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h4>Comunicación</h4>
+                        <ul>
+                            <li>Reuniones "All-Hands" mensuales.</li>
+                            <li>Política de puertas abiertas.</li>
+                            <li>Buzón de sugerencias anónimo.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-header"><h1>Ética y Terminación Laboral</h1></div>
+                <div class="grid-2">
+                    <div class="box">
+                        <h3>Código de Ética (Resumen)</h3>
+                        <ul>
+                            <li><strong>Integridad:</strong> Cero sobornos y conflictos de interés.</li>
+                            <li><strong>Propiedad Intelectual:</strong> Todo código es de la empresa.</li>
+                            <li><strong>Confidencialidad:</strong> Protección estricta de datos de clientes.</li>
+                            <li><strong>Ambiente Sano:</strong> Cero tolerancia al acoso.</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h3>Terminación Laboral</h3>
+                        <ul>
+                            <li><strong>Renuncia:</strong> Preaviso de 15 días + Entrevista de salida.</li>
+                            <li><strong>Despido Justificado:</strong> Sin prestaciones adicionales a la ley.</li>
+                            <li><strong>Despido Injustificado:</strong> Pago completo de indemnización y cesantía.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-header"><h1>Conclusiones</h1></div>
+                <div class="box">
+                    <ul>
+                        <li>El capital humano es el motor principal de TechNova; la gestión formal del talento es una necesidad estratégica para escalar.</li>
+                        <li>Equilibrar la cultura ágil de "startup" con procesos formales reduce la incertidumbre y mejora el clima laboral.</li>
+                        <li>La capacitación continua no es un gasto, sino la mejor inversión para garantizar calidad y retención en el sector tech.</li>
+                        <li>Las políticas propuestas promueven la equidad, la transparencia y preparan a la empresa para su expansión regional.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-header"><h1>Recomendaciones</h1></div>
+                <div class="grid-2">
+                    <div class="box">
+                        <h4>Tecnología en RRHH</h4>
+                        <p>Implementar software (ej. BambooHR) para automatizar expedientes y nóminas.</p>
+                    </div>
+                    <div class="box">
+                        <h4>Marca Empleadora</h4>
+                        <p>Programa de embajadores de marca y buscar certificación "Great Place to Work".</p>
+                    </div>
+                    <div class="box">
+                        <h4>Feedback Continuo</h4>
+                        <p>Complementar evaluaciones semestrales con "check-ins" mensuales informales.</p>
+                    </div>
+                    <div class="box">
+                        <h4>Semillero de Talento</h4>
+                        <p>Alianzas con universidades locales para programas de pasantías.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-header"><h1>Referencias y Anexos</h1></div>
+                <div class="grid-2">
+                    <div class="box">
+                        <h3>Anexos Disponibles</h3>
+                        <ul>
+                            <li>Formato Evaluación de Desempeño.</li>
+                            <li>Descripción de Puesto.</li>
+                            <li>Solicitud de Capacitación.</li>
+                            <li>Plan de Emergencias y Continuidad.</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h3>Bibliografía Destacada</h3>
+                        <ul>
+                            <li>Chiavenato, I. (2020). <em>Gestión del Talento Humano</em>.</li>
+                            <li>Código de Trabajo de Honduras (2022).</li>
+                            <li>Dessler, G. (2021). <em>Administración de RRHH</em>.</li>
+                            <li>Informes CAHTIC y Honduras Digital (2023).</li>
+                            <li>Harvard Business Review (2023).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div style="height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+                    <h1 style="color: #1a2980; font-size: 4em;">¡Muchas Gracias!</h1>
+                    <div style="font-size: 6em; margin: 30px;">🚀</div>
+                    <h2 style="color: #26d0ce;">TechNova Solutions S.A.</h2>
+                    <p style="font-size: 1.5em; color: #555;">"Innovación a través del Talento Humano"</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Anterior</button>
+            <span style="font-weight: bold; color: #555;">
+                <span id="currentSlide">1</span> / <span id="totalSlides">26</span>
+            </span>
+            <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Siguiente →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('totalSlides').textContent = totalSlides;
+        
+        function showSlide(n) {
+            if (n > totalSlides) currentSlide = totalSlides;
+            if (n < 1) currentSlide = 1;
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide - 1].classList.add('active');
+            
+            document.getElementById('currentSlide').textContent = currentSlide;
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+
+            const slideElement = slides[currentSlide - 1];
+            slideElement.scrollTop = 0;
+        }
+        
+        function changeSlide(n) {
+            currentSlide += n;
+            showSlide(currentSlide);
+        }
+        
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft') changeSlide(-1);
+            if (event.key === 'ArrowRight') changeSlide(1);
+        });
+
+        // --- PPTX ---
+        async function downloadPPTX() {
+            const btn = document.querySelector('.action-btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '⏳ Creando PPT...';
+
+            let pptx = new PptxGenJS();
+            pptx.layout = 'LAYOUT_16x9';
+            pptx.author = 'TechNova Solutions';
+            pptx.title = 'Proyecto Final';
+
+            slides.forEach((slideElem, index) => {
+                let slide = pptx.addSlide();
+                slide.background = { color: 'FFFFFF' };
+                
+                // 1. Título de la diapositiva
+                let title = slideElem.querySelector('h1');
+                if (title && index > 0) { 
+                    // Barra superior estilo Tech
+                    slide.addShape(pptx.shapes.RECTANGLE, { x: 0, y: 0, w: '100%', h: 0.9, fill: { color: '1a2980' } });
+                    slide.addText(title.innerText, { x: 0.5, y: 0.2, w: '90%', fontSize: 24, color: 'FFFFFF', bold: true });
+                }
+
+                // 2. Manejo especial de la Portada (Slide 1)
+                if (index === 0) {
+                     slide.addShape(pptx.shapes.RECTANGLE, { x: 0, y: 0, w: '100%', h: '100%', fill: { color: 'F0F4F8' } });
+                     slide.addText("PROYECTO DE ASIGNATURA", { x: 0, y: 0.5, w: '100%', align: 'center', fontSize: 14, color: '666666', letterSpacing: 3 });
+                     slide.addText("TechNova Solutions S.A.", { x: 0, y: 1.0, w: '100%', align: 'center', fontSize: 44, color: '1a2980', bold: true });
+                     
+                     // Tarjeta central
+                     slide.addShape(pptx.shapes.RECTANGLE, { x: 2.5, y: 2.2, w: 5, h: 2.5, fill: { color: 'FFFFFF' }, line: {color: '1a2980', width: 3} });
+                     
+                     slide.addText("Presentado de:", { x: 2.7, y: 2.4, fontSize: 10, color: '26d0ce', bold: true });
+                     slide.addText("Nataly Roxely Calderón López", { x: 2.7, y: 2.6, fontSize: 16, color: '333333' });
+                     
+                     slide.addText("Asignatura:", { x: 2.7, y: 3.1, fontSize: 10, color: '26d0ce', bold: true });
+                     slide.addText("Administración de Recursos Humanos I", { x: 2.7, y: 3.3, fontSize: 14, color: '333333' });
+                     
+                     slide.addText("Catedrático:", { x: 2.7, y: 3.8, fontSize: 10, color: '26d0ce', bold: true });
+                     slide.addText("Lic. Jacobo Isaac Weizenblut Valenzuela", { x: 2.7, y: 4.0, fontSize: 14, color: '333333' });
+
+                     slide.addText("San Marcos, Ocotepeque, Honduras", { x: 0, y: 5.2, w: '100%', align: 'center', fontSize: 12, color: '1a2980', bold: true });
+                     return;
+                }
+
+                // 3. Contenido General
+                let contentY = 1.3;
+                let elements = slideElem.querySelectorAll('h3, h4, p, li, td');
+                
+                elements.forEach(el => {
+                    if(el.closest('.slide-header') || el.closest('.navigation')) return;
+                    
+                    let text = el.innerText.trim();
+                    if (!text) return;
+                    
+                    let opts = { x: 0.5, y: contentY, w: '90%', h: 0.4, fontSize: 12, color: '363636' };
+                    
+                    if (el.tagName === 'H3') {
+                        opts.fontSize = 16; opts.color = '26d0ce'; opts.bold = true; contentY += 0.3;
+                    } else if (el.tagName === 'H4') {
+                        opts.fontSize = 14; opts.color = '1a2980'; opts.bold = true; contentY += 0.2;
+                    } else if (el.tagName === 'LI') {
+                        opts.bullet = true;
+                        contentY += 0.1;
+                    }
+
+                    if (contentY < 5.2) {
+                        slide.addText(text, opts);
+                        contentY += 0.35;
+                    }
+                });
+            });
+
+            await pptx.writeFile({ fileName: 'TechNova_Proyecto_Final.pptx' });
+            btn.innerHTML = originalText;
+        }
+        
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>
